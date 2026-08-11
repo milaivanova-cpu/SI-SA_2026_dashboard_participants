@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЛИ/ЛА 2026 · Участници · Представяне</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F6F8;--surface:#FFFFFF;--ink:#141A24;--ink-2:#4A5464;--muted:#8A93A3;
+    --line:#E4E8EE;--grid:#EEF1F5;
+    --gen:#0E8C7F;--gen-deep:#0E7C6E;--gen-soft:#DCEEEB;
+    --flag:#E06A3A;--flag-soft:#FBE3D8;--amber:#E4A93A;
+    --icap-p:#BCC7D2;--icap-a:#5B92B8;--icap-c:#23A085;--icap-i:#0B6E52;--icap-m:#C7C1B6;
+    --shadow:0 1px 2px rgba(20,26,36,.04),0 8px 24px rgba(20,26,36,.05);--radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Golos Text",system-ui,sans-serif;line-height:1.5;letter-spacing:-.005em;padding:32px 20px 64px}
+  .wrap{max-width:1100px;margin:0 auto}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500}
+
+  header{margin-bottom:20px}
+  .eyebrow-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .eyebrow-row .dot{width:5px;height:5px;border-radius:50%;background:var(--muted);opacity:.5}
+  h1{font-size:clamp(28px,4.6vw,42px);line-height:1.05;font-weight:800;letter-spacing:-.025em;margin:14px 0 10px;max-width:20ch}
+  .dek{font-size:16.5px;color:var(--ink-2);max-width:62ch;margin:0}
+
+  .toggle{display:inline-flex;background:#EAEDF2;border-radius:11px;padding:4px;margin:22px 0 6px;gap:2px;flex-wrap:wrap}
+  .toggle button{font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink-2);background:transparent;border:none;padding:9px 16px;border-radius:8px;cursor:pointer;transition:.15s;letter-spacing:-.01em}
+  .toggle button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(20,26,36,.12)}
+
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-bottom:18px}
+  .panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:4px;flex-wrap:wrap}
+  .panel-head h2{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0}
+  .panel-sub{font-size:13.5px;color:var(--ink-2);margin:6px 0 18px;max-width:72ch}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .tag.stream{border-color:var(--gen-soft);color:var(--gen-deep);background:var(--gen-soft)}
+
+  /* Coverage strip (Stream A) */
+  .cover{display:flex;gap:0;flex-wrap:wrap;align-items:stretch;padding:0;overflow:hidden}
+  .cover .cell{flex:1;min-width:110px;padding:18px 20px;border-right:1px solid var(--line)}
+  .cover .cell:last-child{border-right:none}
+  .cover .cell .k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .cover .cell .v{font-family:"IBM Plex Mono",monospace;font-size:30px;font-weight:600;letter-spacing:-.02em;margin-top:5px}
+  .cover .cell .d{font-size:11.5px;color:var(--ink-2);margin-top:2px}
+  .cover .cell.drop .v{color:var(--flag)}
+
+  .baseline-note{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--gen-deep);background:var(--gen-soft);border:1px solid #CDE6E1;border-radius:10px;padding:10px 14px;margin-bottom:18px}
+  .baseline-note b{font-weight:700}
+
+  /* Hero ICAP */
+  .hero .eyebrow{color:var(--gen-deep)}
+  .hero h2{font-size:clamp(19px,2.4vw,24px);font-weight:700;letter-spacing:-.02em;margin:10px 0 4px;max-width:42ch}
+  .ladder{display:flex;height:52px;border-radius:10px;overflow:hidden;margin:20px 0 6px;background:var(--grid)}
+  .ladder .seg{display:flex;align-items:center;justify-content:center;color:#fff;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13px;min-width:2px}
+  .ladder-axis{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:12px;color:var(--muted)}
+  .ladder-axis b{color:var(--ink-2);font-weight:600}
+  .genbox{margin-top:22px;display:flex;gap:18px;flex-wrap:wrap}
+  .genbox .card{flex:1;min-width:210px;border:1px solid var(--line);border-radius:12px;padding:16px}
+  .genbox .card .k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .genbox .card .v{font-family:"IBM Plex Mono",monospace;font-size:32px;font-weight:600;letter-spacing:-.02em;margin:6px 0 4px}
+  .genbox .card .d{font-size:12.5px;color:var(--ink-2);line-height:1.4}
+  .genbox .receive .v{color:var(--icap-a)}.genbox .generate .v{color:var(--gen)}
+
+  .eng-strip{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .eng-num{font-family:"IBM Plex Mono",monospace;font-size:38px;font-weight:600;letter-spacing:-.03em}
+  .eng-num .u{font-size:.4em;color:var(--muted)}
+  .microbars{display:flex;gap:5px;height:44px;align-items:flex-end;flex:1;min-width:220px}
+  .microbars .mb{flex:1;border-radius:4px 4px 0 0;position:relative}
+  .microbars .mb span{position:absolute;bottom:-19px;left:0;right:0;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--muted)}
+
+  /* Change panel (Stream C, fenced) */
+  .change{border:1px dashed #C9D2DC;background:#FBFCFD;box-shadow:none}
+  .change .fence{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.05em;color:#9A6612;background:#FCF3DD;border:1px solid #F0DFAF;border-radius:8px;padding:8px 12px;margin-bottom:16px}
+  .chg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .chg-card{border:1px solid var(--line);border-radius:12px;padding:16px}
+  .chg-card .k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .chg-card .v{font-family:"IBM Plex Mono",monospace;font-size:26px;font-weight:600;margin:6px 0 2px}
+  .chg-card .v.up{color:var(--gen)}.chg-card .v.flat{color:var(--muted)}
+  .chg-card .d{font-size:12px;color:var(--ink-2)}
+  table.wlx{width:100%;border-collapse:collapse;font-size:13px}
+  table.wlx th{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+  table.wlx th:first-child{text-align:left}
+  table.wlx td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--grid);font-family:"IBM Plex Mono",monospace}
+  table.wlx td.lab{text-align:left;font-family:"Golos Text";color:var(--ink)}
+  table.wlx td.up{color:var(--gen);font-weight:600}table.wlx td.flat{color:var(--muted)}
+  table.wlx td.p{color:var(--ink-2)}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .bar-row{display:grid;grid-template-columns:1fr 130px 40px;align-items:center;gap:12px;padding:7px 0}
+  .bar-row .rl{font-size:13px;color:var(--ink-2)}
+  .bar-track{position:relative;height:18px;background:var(--grid);border-radius:6px;overflow:hidden}
+  .bar-track .mid{position:absolute;top:0;bottom:0;left:50%;width:1px;background:#D3D9E2}
+  .bar-fill{height:100%;border-radius:6px;background:var(--gen);transition:width .6s ease}
+  .bar-fill.low{background:var(--flag)}
+  .bar-val{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;text-align:right}
+  .bar-row.flag .rl{color:#B8431F;font-weight:600}.bar-row.flag .bar-val{color:var(--flag)}
+  .lever{margin-top:14px;padding:11px 14px;border-radius:10px;background:var(--flag-soft);border:1px solid #F2CFC0;font-size:12.5px;color:#7A2E17}
+  .lever b{font-weight:700}
+
+  /* U1 x Observation 1 relationship */
+  .rel-hero{background:linear-gradient(135deg,#F8FCFB 0%,#FFFFFF 58%);border-color:#CFE5E1}
+  .rel-summary{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch;margin-top:14px}
+  .rel-main{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}
+  .rel-main .big{font-family:"IBM Plex Mono",monospace;font-size:38px;font-weight:600;letter-spacing:-.03em;color:var(--gen);line-height:1}
+  .rel-main .big span{font-size:.45em;color:var(--muted)}
+  .rel-main .caption{font-size:13px;color:var(--ink-2);margin-top:8px;max-width:48ch}
+  .rel-note{border-radius:12px;padding:18px;background:var(--gen-soft);border:1px solid #CDE6E1;font-size:13px;color:#245D56;line-height:1.55}
+  .rel-note b{color:var(--gen-deep)}
+  .corr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  .corr-card{border:1px solid var(--line);border-radius:12px;padding:15px;background:var(--surface)}
+  .corr-card .k{font-size:12.5px;color:var(--ink-2);min-height:38px}
+  .corr-card .rho{font-family:"IBM Plex Mono",monospace;font-size:27px;font-weight:600;margin-top:6px}
+  .corr-card .pval{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);margin-top:2px}
+  .corr-card.sig{border-color:#B9DDD7;background:#F8FCFB}
+  .corr-card.sig .rho{color:var(--gen-deep)}
+  .group-compare{margin-top:20px}
+  .gc-head,.gc-row{display:grid;grid-template-columns:1.35fr repeat(2,1fr);gap:12px;align-items:center}
+  .gc-head{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:0 10px 7px}
+  .gc-row{padding:11px 10px;border-top:1px solid var(--grid);font-size:13px}
+  .gc-row .metric{font-weight:600}
+  .gc-val{font-family:"IBM Plex Mono",monospace;font-weight:600}
+  .gc-val.high{color:var(--gen-deep)}
+  .rel-caution{margin-top:16px;font-size:11.8px;color:var(--muted);line-height:1.55}
+
+  /* product grade distributions */
+  .gd-legend{display:flex;gap:14px;flex-wrap:wrap;margin:2px 0 16px}
+  .gd-legend .li{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-2)}
+  .gd-legend .li i{width:10px;height:10px;border-radius:2px}
+  .gd-sub{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+  .gd-row{display:grid;grid-template-columns:120px 1fr 92px;align-items:center;gap:12px;padding:5px 0}
+  .gd-row .gl{font-size:13px;color:var(--ink)}
+  .gd-bar{display:flex;height:20px;border-radius:6px;overflow:hidden;background:var(--grid)}
+  .gd-bar .seg{height:100%}
+  .gd-meta{font-family:"IBM Plex Mono",monospace;font-size:12px;text-align:right;color:var(--ink-2)}
+  .gd-meta b{color:var(--ink);font-weight:600}
+  .u6-note{margin-top:16px;padding:11px 14px;border-radius:10px;background:#FCF3DD;border:1px solid #F0DFAF;font-size:12.5px;color:#7A5A12}
+  .u6-note b{font-weight:700}
+
+  .genbox .v .ar{color:var(--muted);font-size:.6em;margin:0 4px;vertical-align:middle}
+  /* coordinator deviation rows */
+  .cc-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:2px 0 10px;font-family:"IBM Plex Mono",monospace}
+  .dev-rows{display:flex;flex-direction:column;gap:12px}
+  .dev-row{display:grid;grid-template-columns:96px 1fr 58px;align-items:center;gap:10px}
+  .dev-row .dr-lab{font-size:12.5px;color:var(--ink-2)}
+  .dr-track{position:relative;height:22px;background:var(--grid);border-radius:6px}
+  .dr-center{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#B7C0CC}
+  .dr-tick{position:absolute;top:3px;bottom:3px;width:2px;background:#AEB7C4;border-radius:2px;transform:translateX(-1px)}
+  .dr-bar{position:absolute;top:5px;bottom:5px;border-radius:4px;opacity:.85}
+  .dr-bar.above{background:var(--gen)}.dr-bar.below{background:var(--flag)}
+  .dr-dot{position:absolute;top:2px;width:6px;height:18px;border-radius:3px;transform:translateX(-3px)}
+  .dr-dot.above{background:var(--gen-deep)}.dr-dot.below{background:var(--flag)}
+  .dr-val{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;text-align:right}
+
+  .cc-pulse{margin-top:16px;padding-top:14px;border-top:1px dashed #C9D2DC}
+  .cc-pulse-head{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#9A6612;margin-bottom:10px}
+  .dr-track.pulse{background:#F3EFE3}
+
+  table.wlx td.tr-up{color:var(--gen-deep);font-weight:700;text-align:center}
+  table.wlx td.tr-down{color:var(--muted);font-weight:700;text-align:center}
+  table.wlx td.tr-flat{color:#B7C0CC;font-weight:700;text-align:center}
+  .cc-themes{margin-top:14px;padding-top:12px;border-top:1px solid var(--grid);font-size:12px;color:var(--ink-2)}
+  .cc-themes .th-lab{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+  .cc-themes .chip{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:3px 10px;margin:0 5px 5px 0;font-size:11.5px}
+  .cc-themes .chip b{color:var(--ink)}
+
+  .c7-list{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+  .c7-row{display:grid;grid-template-columns:150px 1fr 46px;align-items:center;gap:10px}
+  .c7-lab{font-size:12.5px;color:var(--ink-2)}
+  .c7-track{height:15px;background:var(--grid);border-radius:5px;overflow:hidden}
+  .c7-fill{height:100%;background:#9FC3BC;border-radius:5px}
+  .c7-row.disc .c7-fill{background:var(--gen)}
+  .c7-val{font-family:"IBM Plex Mono",monospace;font-size:12px;text-align:right;color:var(--ink-2)}
+
+  .icap-legend{display:flex;flex-wrap:wrap;gap:7px 18px;margin-top:14px}
+  .icap-legend .il{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-2)}
+  .icap-legend .il i{width:12px;height:12px;border-radius:3px;flex:none}
+  .icap-legend .il b{color:var(--ink);font-weight:600;font-family:"IBM Plex Mono",monospace}
+  .icap-legend .il.m{color:var(--muted)}
+  .icap-legend .il.m b{color:var(--muted)}
+
+  .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .plan-card .pc-t{font-size:14px;font-weight:600;margin:0 0 12px}
+  .donut-wrap{display:flex;align-items:center;gap:14px}
+  .plan-leg{display:flex;flex-direction:column;gap:5px;font-size:12px}
+  .plan-leg .pl{display:flex;align-items:center;gap:7px;color:var(--ink-2)}
+  .plan-leg .pl i{width:9px;height:9px;border-radius:2px;flex:0 0 auto}
+  .plan-leg .pl b{font-family:"IBM Plex Mono",monospace;color:var(--ink);margin-left:auto;font-weight:600}
+
+  .coach{background:var(--ink);color:#EDF0F4;border:none}
+  .coach h2{color:#fff}.coach .panel-sub{color:#AEB7C4}
+  .coach-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  .coach-item{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px;background:rgba(255,255,255,.03)}
+  .coach-item .ci-n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--amber);letter-spacing:.08em}
+  .coach-item .ci-t{font-size:15px;font-weight:600;margin:8px 0 6px;letter-spacing:-.01em}
+  .coach-item .ci-d{font-size:12.5px;color:#B9C1CD;line-height:1.45}
+
+  .coord-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .cc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .cc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+  .cc-name{font-size:19px;font-weight:700;letter-spacing:-.02em}
+  .cc-meta{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);text-align:right;line-height:1.5}
+  .cc-row{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+  .cc-stat .k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .cc-stat .v{font-family:"IBM Plex Mono",monospace;font-size:23px;font-weight:600;letter-spacing:-.02em}
+  .cc-ladder{display:flex;height:16px;border-radius:5px;overflow:hidden;background:var(--grid);margin-top:4px;width:150px}
+  .cc-ladder .seg{font-size:0;height:100%}
+  .cc-focus{border-top:1px solid var(--line);padding-top:12px}
+  .cc-focus .fl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gen-deep);margin-bottom:6px}
+  .cc-focus .fi{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--ink-2);padding:2px 0}
+  .cc-focus .fi b{font-family:"IBM Plex Mono",monospace;color:var(--flag);font-weight:600;flex:0 0 auto}
+  .cc-focus .fi .lab{color:var(--ink)}
+
+  /* Next steps view */
+  .ns-bars{margin-top:6px}
+  .ns-row{display:grid;grid-template-columns:230px 1fr 34px;align-items:center;gap:12px;padding:5px 0}
+  .ns-row .nl{font-size:13px;color:var(--ink-2)}
+  .ns-row .nl .fl{color:var(--flag);font-weight:600}
+  .ns-track{height:16px;background:var(--grid);border-radius:5px;overflow:hidden}
+  .ns-fill{height:100%;border-radius:5px;background:var(--gen)}
+  .ns-fill.gap{background:var(--flag)}
+  .ns-fill.amb{background:var(--amber)}
+  .ns-fill.gen{background:var(--icap-c)}
+  .ns-val{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;text-align:right}
+  .tri{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+  .tri .box{border-radius:12px;padding:16px}
+  .tri .aligned{background:var(--gen-soft);border:1px solid #CDE6E1}
+  .tri .gap{background:var(--flag-soft);border:1px solid #F2CFC0}
+  .tri .box h3{margin:0 0 8px;font-size:14px;font-weight:700}
+  .tri .aligned h3{color:var(--gen-deep)}.tri .gap h3{color:#B8431F}
+  .tri .box ul{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+  .caution{background:#FCF3DD;border:1px solid #F0DFAF;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#7A5A12;margin-top:16px}
+  .caution b{font-weight:700}
+
+  .legend-icap{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+  .legend-icap .li{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-2)}
+  .legend-icap .li i{width:9px;height:9px;border-radius:2px}
+
+  .hidden{display:none}
+  .foot{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:22px;max-width:90ch}
+  .foot b{color:var(--ink-2);font-weight:600}
+  .foot code{font-family:"IBM Plex Mono",monospace;background:#ECEFF3;padding:1px 5px;border-radius:4px;font-size:10.5px}
+
+  @media(max-width:820px){.two-col,.plan-grid,.coach-list,.coord-grid,.chg-grid,.tri,.rel-summary,.corr-grid{grid-template-columns:1fr}.gc-head,.gc-row{grid-template-columns:1.25fr .75fr .75fr}.ns-row{grid-template-columns:150px 1fr 30px}}
+  @media(prefers-reduced-motion:reduce){.bar-fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow-row">
+      <span class="eyebrow">ЛИ/ЛА 2026</span><span class="dot"></span>
+      <span class="eyebrow">Участници</span><span class="dot"></span>
+      <span class="eyebrow">Представяне</span>
+    </div>
+          <p class="dek">Дашбордът показва къде е всеки учител сега (последно наблюдение) спрямо старта (посещение 1) — целия път, не само изходната точка.</p>
+    <div class="toggle" role="tablist">
+      <button type="button" id="btn-prog" class="on" role="tab" aria-selected="true" onclick="show('prog')">Програма</button>
+      <button type="button" id="btn-coord" role="tab" aria-selected="false" onclick="show('coord')">Координаторски групи</button>
+      <button type="button" id="btn-plan" role="tab" aria-selected="false" onclick="show('plan')">Планиране / продукт</button>
+      <button type="button" id="btn-devel" role="tab" aria-selected="false" onclick="show('devel')">Развитие</button>
+      <button type="button" id="btn-ns" role="tab" aria-selected="false" onclick="show('ns')">Следващи стъпки</button>
+    </div>
+  </header>
+
+  <!-- ===== PROGRAM ===== -->
+  <div id="view-prog">
+
+    <section class="panel cover">
+      <div class="cell"><div class="k">Записани</div><div class="v">51</div><div class="d">в кохортата</div></div>
+      <div class="cell drop"><div class="k">Отпаднали</div><div class="v">4</div><div class="d">изключени от всички числа</div></div>
+      <div class="cell"><div class="k">Активни</div><div class="v">47</div><div class="d">записани − отпаднали</div></div>
+      <div class="cell"><div class="k">Наблюдения общо</div><div class="v">145</div><div class="d">47/47 активни · 5 на отпаднали извадени (150 всичко)</div></div>
+    </section>
+
+    <div class="baseline-note">Водещите числа са <b>старт → сега</b>: старт = посещение 1, сега = последното наблюдение на всеки учител (n=47 активни). Детайлните разбивки долу са на <b>последно</b> състояние.</div>
+
+    <section class="panel hero">
+      <span class="eyebrow">ICAP · режим на участие</span>
+      <h2>Конструктивното и интерактивно участие се утроява: 4% → 11%. Участието още е предимно възприемащо и активно, но вече се движи.</h2>
+      <div class="ladder" id="prog-ladder"></div>
+      <div class="icap-legend" id="icap-legend"></div>
+      <div class="genbox">
+        <div class="card receive"><div class="k">Възприемащ + Активен (P+A)</div><div class="v" id="pa-val"></div><div class="d">Получаване и упражняване. Все още мнозинството, но делът пада от старта.</div></div>
+        <div class="card generate"><div class="k">Конструктивен + Интерактивен (C+I)</div><div class="v" id="ci-val"></div><div class="d">Обясняват, аргументират, надграждат. Утрояване старт → сега — ранен, реален сдвиг.</div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Поведенческа ангажираност</h2><span class="tag">% ученици в задача</span></div>
+      <p class="panel-sub">Средната поведенческа ангажираност при първото посещение е 67% (n=49). Резултатите са силно разпръснати: близо една трета от часовете са с поне 85% ученици в задача, но в около една пета по-малко от половината ученици са ангажирани.</p>
+      <div class="eng-strip">
+        <div><div class="eng-num" id="eng-mean"></div><div style="font-size:12px;color:var(--muted)" id="eng-cap">среден дял в задача</div></div>
+        <div class="microbars" id="eng-bars"></div>
+      </div>
+      <p class="foot" style="margin-top:26px">
+        Диапазоните са използвани само за описателно групиране и не представляват валидирани стандарти за качество.
+      </p>
+    </section>
+
+    <div class="two-col">
+      <section class="panel">
+        <div class="panel-head"><h2>Взискателно преподаване</h2><span class="tag">скала 0–2</span></div>
+        <div class="bars" id="prog-dem"></div>
+        <div class="lever" id="prog-dem-lever"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>Подкрепяща среда</h2><span class="tag">скала 0–2</span></div>
+        <div class="bars" id="prog-sup"></div>
+        <div class="lever" id="prog-sup-lever"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Рефлективност</h2><span class="tag">самооценка след урок · 0–2</span></div>
+      <p class="panel-sub">Качество на рефлексията на учителя след наблюдавания урок. Новопопълнена данна в този цикъл.</p>
+      <div class="eng-strip">
+        <div><div class="eng-num" id="refl-mean"></div><div style="font-size:12px;color:var(--muted)" id="refl-cap">средно (0–2)</div></div>
+        <div class="microbars" id="refl-bars"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Качество на планирането</h2><span class="tag">от плановете преди урока</span></div>
+      <p class="panel-sub">Целите се поставят добре, но когнитивната амбиция е сравнително ниска: планирането е позаседнало на ниво „Разбиране". Една от причините за ICAP резултатите — трудно е учениците да са в конструктивен режим при задачи на ниво запомняне/разбиране.</p>
+      <div class="plan-grid">
+        <div class="plan-card"><div class="pc-t">Ясна цел / резултат</div><div class="donut-wrap"><div id="pd-goal"></div><div class="plan-leg" id="lg-goal"></div></div></div>
+        <div class="plan-card"><div class="pc-t">Когнитивно ниво (Bloom)</div><div class="donut-wrap"><div id="pd-cog"></div><div class="plan-leg" id="lg-cog"></div></div></div>
+        <div class="plan-card"><div class="pc-t">Логическа последователност</div><div class="donut-wrap"><div id="pd-seq"></div><div class="plan-leg" id="lg-seq"></div></div></div>
+      </div>
+    </section>
+  
+
+    <section class="panel">
+      <div class="panel-head"><h2>Ученическо преживяване (7C)</h2><span class="tag">кохорта · оценка от учениците</span></div>
+      <p class="panel-sub">Как учениците възприемат преподаването (Tripod 7C, 248 оценки). <b>⚠ Оценките са струпани високо (86–92%), а 33% от учениците са отговорили еднакво на всички въпроси.</b> Затова 7C по-скоро потвърждава, че няма нищо тревожно — не различава отделни учители или групи. Не се разбива по учител/група.</p>
+      <div class="c7-list">
+        <div class="c7-row"><span class="c7-lab">Грижа</span><div class="c7-track"><div class="c7-fill" style="width:92%"></div></div><span class="c7-val">92%</span></div>
+        <div class="c7-row"><span class="c7-lab">Изслушване</span><div class="c7-track"><div class="c7-fill" style="width:92%"></div></div><span class="c7-val">92%</span></div>
+        <div class="c7-row"><span class="c7-lab">Обобщаване</span><div class="c7-track"><div class="c7-fill" style="width:92%"></div></div><span class="c7-val">92%</span></div>
+        <div class="c7-row"><span class="c7-lab">Яснота</span><div class="c7-track"><div class="c7-fill" style="width:91%"></div></div><span class="c7-val">91%</span></div>
+        <div class="c7-row"><span class="c7-lab">Увлекателност</span><div class="c7-track"><div class="c7-fill" style="width:91%"></div></div><span class="c7-val">91%</span></div>
+        <div class="c7-row"><span class="c7-lab">Предизвикателство</span><div class="c7-track"><div class="c7-fill" style="width:86%"></div></div><span class="c7-val">86%</span></div>
+        <div class="c7-row disc"><span class="c7-lab">Управление на класа</span><div class="c7-track"><div class="c7-fill" style="width:86%"></div></div><span class="c7-val">86%</span></div>
+      </div>
+      <div class="rel-caution">Само <b>„Управление на класа"</b> показва реални разлики между класовете (стойностите варират от 3.68 до 4.66 от 5) — единственото измерение, което различава. И то се връзва с наблюдаваното управление и с коучинг темата „управление на класа", която растеше във времето.</div>
+    </section>
+  </div>
+
+
+  <!-- ===== COORDINATORS ===== -->
+  <div id="view-coord" class="hidden">
+    <section class="panel" style="margin-bottom:18px">
+      <div class="panel-head"><h2>По координаторски групи</h2><span class="tag">последно наблюдение</span></div>
+      <p class="panel-sub">Всяка група спрямо <b>кохортното средно на последно наблюдение</b> — не подредба, а контекст. Тюркоаз = над средното, коралово = под. Бледата чертичка е позицията на групата в <b>старта</b>: показва затворила ли е разликата. Малки n (8–11) — отклонението е шумно, за посока не за присъда. Долу в пунктираната секция: <b>усещане на групата от пулс чека</b> (анонимно, отделен набор, свой n) — практика и усещане не винаги съвпадат, и точно там е разговорът.</p>
+      </section>
+    <div class="coord-grid" id="coord-cards"></div>
+  </div>
+
+  <!-- ===== ПЛАНИРАНЕ / ПРОДУКТ ===== -->
+  <div id="view-plan" class="hidden">
+    <section class="panel">
+      <div class="panel-head"><h2>Оценки на плановете (продукт)</h2><span class="tag">скала 1–4</span></div>
+      <p class="panel-sub">Качество на разработените планове и резултати, оценени от менторите. Различен поток от наблюдението в час: това е продуктът, не практиката. У2 ≠ Наблюдение 2.</p>
+      <div class="gd-legend">
+        <span class="li"><i style="background:#E06A3A"></i>1</span>
+        <span class="li"><i style="background:#E4A93A"></i>2</span>
+        <span class="li"><i style="background:#7FA0AB"></i>3</span>
+        <span class="li"><i style="background:#0E8C7F"></i>4</span>
+        <span class="li"><i style="background:#0A5B52"></i>5</span>
+      </div>
+      <div class="gd-sub">Резултати</div>
+      <div id="gd-outcomes"></div>
+      <div class="gd-sub">Разработени уроци</div>
+      <div id="gd-lessons"></div>
+      <div class="u6-note"><b>Плоско, после скок:</b> У1–У3 стоят около „3" (покрива очакванията). У6 е по-високо (3.39), но е попълнено само за <b>36 от 51</b> учители — възможен е ефект на подбор (по-ангажираните стигат до У6), не непременно ръст в планирането. У4/У5 не се оценяват по ниво.</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Планиране и практика вървят заедно</h2><span class="tag">учителско ниво · асоциация</span></div>
+      <p class="panel-sub">Учителите, които разработват по-качествени планове <b>изобщо</b>, преподават по-взискателно <b>изобщо</b>. Това е асоциация на учителско ниво — обща подготвеност, <b>не механизъм</b>. НЕ означава „план N предсказва урок N": плановете и наблюденията не са подредени по едни и същи уроци.</p>
+      <table class="wlx">
+        <thead><tr><th>Средна оценка план ↔ средно наблюдение</th><th>ρ</th><th>p</th><th>n</th></tr></thead>
+        <tbody>
+          <tr><td class="lab">Взискателно преподаване</td><td class="up">0.57</td><td class="p">&lt;.001</td><td class="p">46</td></tr>
+          <tr><td class="lab">Ученическо участие</td><td class="up">0.37</td><td class="p">.010</td><td class="p">46</td></tr>
+          <tr><td class="lab">Подкрепяща среда</td><td class="up">0.36</td><td class="p">.013</td><td class="p">46</td></tr>
+        </tbody>
+      </table>
+      <div class="rel-caution">Spearman ρ, средна оценка на плановете × средно от наблюденията, n=46. Двата сигнала се движат заедно (най-силно за взискателното), защото и двата отразяват общата подготвеност на учителя — не защото конкретен план е задвижил конкретен урок. Проверено: разбъркани двойки (напр. План 1 × Наблюдение 2) корелират също толкова, което потвърждава, че е учителска черта, не подредба.</div>
+    </section>
+  </div>
+
+  <!-- ===== РАЗВИТИЕ ===== -->
+  <div id="view-devel" class="hidden">
+    <section class="panel">
+      <div class="panel-head"><h2>Ръст между посещенията</h2><span class="tag stream">Поток C · 1 → последно</span></div>
+      <p class="panel-sub">Сдвоена промяна: първо → последно наблюдение на всеки учител (последното = предимно 3-то посещение). Wilcoxon (знаково-рангов тест).</p>
+      <table class="wlx">
+        <thead><tr><th>Показател</th><th>n</th><th>Δ средно</th><th>Δ медиана</th><th>подобрени</th><th>p</th></tr></thead>
+        <tbody>
+          <tr><td class="lab">Участие</td><td>47</td><td class="flat">+0.04</td><td>+0.01</td><td>24</td><td class="p">0.42</td></tr>
+          <tr><td class="lab">Взискателно преподаване</td><td>46</td><td class="up">+0.13</td><td>+0.03</td><td>23</td><td class="p">0.09</td></tr>
+          <tr><td class="lab">Подкрепяща среда</td><td>46</td><td class="up">+0.14</td><td>+0.25</td><td>24</td><td class="p">0.06</td></tr>
+          <tr><td class="lab">Рефлективност</td><td>45</td><td class="up">+0.40</td><td>+0.00</td><td>21</td><td class="p">&lt;0.001</td></tr>
+        </tbody>
+      </table>
+      <p class="rel-caution" style="margin:10px 0 0">n варира по показател: сдвоеният ръст изисква оценка и на двете посещения. При липсваща оценка на индикатор (рефлективност при 2-ма, взискателно/подкрепящо при 1) учителят не влиза за този показател — всичките 47 активни имат по 2+ посещения.</p>
+      <div class="u6-note"><b>Рефлективността расте много убедително</b> (p&lt;0.001) — най-силният сигнал за развитие. Подкрепящата среда е на границата на значимост (p=0.06), взискателното се движи нагоре. Но медианите са 0: ръстът е концентриран в част от учителите, не е равномерен. <br><br><b>Внимание — връщане към средното:</b> учителите с повече посещения са започнали по-слабо, затова имат повече накъде да растат. Част от привидния ръст е връщане към средното, не непременно ефект от коучинга.</div>
+    </section>
+  </div>
+
+  <!-- ===== NEXT STEPS ===== -->
+  <div id="view-ns" class="hidden">
+    <section class="panel">
+      <div class="panel-head"><h2>Коучинг теми във времето</h2><span class="tag stream">Поток C · еволюция</span></div>
+      <p class="panel-sub">Дял учители, при които темата се появява в следващите стъпки, по посещение. <b>Константен панел: същите 36 учители с OBS1+2+3</b>, проследени през трите посещения — разликите са реални, не от смяна на състава. Кодиране по 22-темна схема (машинно, проследено през посещенията).</p>
+      <table class="wlx">
+        <thead><tr><th>Тема (коучинг)</th><th>Посещ. 1</th><th>2</th><th>3</th><th>тренд</th></tr></thead>
+        <tbody>
+          <tr><td class="lab">Ясни инструкции</td><td>36%</td><td>39%</td><td>31%</td><td class="tr-flat">→</td></tr>
+          <tr><td class="lab">Групова работа</td><td>53%</td><td>28%</td><td>22%</td><td class="tr-down">↓</td></tr>
+          <tr><td class="lab">Формиращо оценяване</td><td>36%</td><td>22%</td><td>25%</td><td class="tr-down">↓</td></tr>
+          <tr><td class="lab">Ясни цели</td><td>22%</td><td>33%</td><td>25%</td><td class="tr-flat">→</td></tr>
+          <tr><td class="lab">Ангажиране</td><td>25%</td><td>19%</td><td>28%</td><td class="tr-flat">→</td></tr>
+          <tr><td class="lab">Управление на класната стая</td><td>14%</td><td>19%</td><td>31%</td><td class="tr-up">↑</td></tr>
+          <tr><td class="lab">Управление на времето</td><td>11%</td><td>19%</td><td>28%</td><td class="tr-up">↑</td></tr>
+          <tr><td class="lab">Организация</td><td>25%</td><td>14%</td><td>17%</td><td class="tr-down">↓</td></tr>
+          <tr><td class="lab">Когнитивно предизвикателство</td><td>11%</td><td>17%</td><td>22%</td><td class="tr-up">↑</td></tr>
+          <tr><td class="lab">Диференциране</td><td>14%</td><td>14%</td><td>17%</td><td class="tr-flat">→</td></tr>
+          <tr><td class="lab">Планиране</td><td>11%</td><td>8%</td><td>17%</td><td class="tr-flat">→</td></tr>
+          <tr><td class="lab">Обратна връзка</td><td>8%</td><td>6%</td><td>11%</td><td class="tr-flat">→</td></tr>
+          </tbody>
+      </table>
+      <div class="rel-caution">Групова работа отпада рано (53%→22%) — основите се овладяват. Управление на класа/времето и когнитивно предизвикателство растат — коучингът се измества към по-амбициозни уроци. Темите отразяват какво менторите пишат като следваща стъпка — затова „намалява" значи най-често „овладяно", не „изоставено".</div>
+    </section>
+  </div>
+
+  <p class="foot">
+    <b>Източник:</b> <code>Мастър_файл_наблюдения_ЛИ_ЛА_2026</code> · <code>RAW_Observations</code>. Четиримата отпаднали учители са извадени от всички числа. ·
+    <b>Старт → сега:</b> старт = посещение 1, сега = последното наблюдение на всеки учител. 47 активни учители, 145 наблюдения. ·
+    <b>Индикатори:</b> взискателно (D1–D8) и подкрепящо (S1–S4), скала 0/1/2. <b>ICAP:</b> P/A = получаване и упражняване (реална, но ниско-конструктивна работа); C/I = конструиране и съвместно изграждане; на ниво стая, по един доминиращ режим на наблюдение. ·
+    <b>Коучинг теми:</b> кодиране на следващите стъпки по 22-темна схема (машинно, за човешко валидиране). Малките извадки по координатор са за посока, не за наредба.
+  </p>
+
+</div>
+
+<script>
+const DATA = {"coverage":{"enrolled":51,"dropped":4,"active":47,"visits_total":145,"observed_teachers":47},"baseline":{"n":47,"eng":0.665,"eng_bands":{"lt50":10,"b5069":16,"b7084":8,"ge85":13},"icap_P":0.356,"icap_A":0.574,"icap_C":0.032,"icap_I":0.005,"icap_M":0.032,"dem":0.801,"dem_ind":{"D1":0.574,"D2":1.128,"D3":1.0,"D4":0.913,"D5":0.419,"D6":0.689,"D7":0.681,"D8":0.913},"sup":0.888,"sup_ind":{"S1":0.894,"S2":0.913,"S3":1.261,"S4":0.478},"refl":0.848,"refl_dist":{"r0":13,"r1":27,"r2":6},"refl_n":46,"plan_goal":{"Да":29,"Частично":14,"Не":4},"plan_cog":{"Ниво 2: Разбиране":25,"Ниво 1: Запомняне":9,"Ниво 3: Прилагане":9,"Ниво 4: Анализиране":3},"plan_seq":{"Да":26,"Частично":13,"Не":8}},"latest":{"n":47,"eng":0.7,"eng_bands":{"lt50":10,"b5069":10,"b7084":12,"ge85":15},"icap_P":0.259,"icap_A":0.596,"icap_C":0.092,"icap_I":0.016,"icap_M":0.037,"dem":0.93,"dem_ind":{"D1":0.739,"D2":1.152,"D3":1.022,"D4":1.178,"D5":0.717,"D6":0.837,"D7":0.87,"D8":0.909},"sup":1.033,"sup_ind":{"S1":1.196,"S2":0.913,"S3":1.304,"S4":0.717},"refl":1.239,"refl_dist":{"r0":2,"r1":31,"r2":13},"refl_n":46,"plan_goal":{"Частично":22,"Да":21,"Не":3},"plan_cog":{"Ниво 2: Разбиране":17,"Ниво 3: Прилагане":17,"Ниво 6: Създаване":4,"Ниво 1: Запомняне":4,"Ниво 4: Анализиране":3,"Ниво 5: Оценяване":1},"plan_seq":{"Частично":24,"Да":18,"Не":3}},"cohort":{"baseline":{"eng":0.665,"dem":0.801,"sup":0.888,"refl":0.848},"latest":{"eng":0.7,"dem":0.93,"sup":1.033,"refl":1.239}},"coord":{"Антония":{"n":10,"eng":{"base":0.756,"last":0.788},"dem":{"base":0.907,"last":0.971},"sup":{"base":1.025,"last":0.925},"refl":{"base":1.2,"last":1.5}},"Даниела":{"n":9,"eng":{"base":0.572,"last":0.649},"dem":{"base":0.653,"last":0.75},"sup":{"base":0.778,"last":0.889},"refl":{"base":0.625,"last":1.0}},"Елена":{"n":11,"eng":{"base":0.595,"last":0.473},"dem":{"base":0.795,"last":0.864},"sup":{"base":0.727,"last":0.909},"refl":{"base":0.818,"last":1.455}},"Йоанна":{"n":8,"eng":{"base":0.653,"last":0.887},"dem":{"base":0.76,"last":1.062},"sup":{"base":0.812,"last":1.469},"refl":{"base":0.5,"last":1.125}},"Катрин":{"n":9,"eng":{"base":0.754,"last":0.765},"dem":{"base":0.873,"last":1.04},"sup":{"base":1.111,"last":1.062},"refl":{"base":1.0,"last":1.0}}},"pulse":{"cohort":{"support":4.68,"workload":3.0,"nps":8.34},"coord":{"Антония":{"n":9,"support":4.89,"workload":3.44,"nps":8.67},"Даниела":{"n":9,"support":4.67,"workload":3.11,"nps":9.33},"Елена":{"n":11,"support":5.0,"workload":2.73,"nps":6.91},"Йоанна":{"n":7,"support":3.71,"workload":2.29,"nps":8.0},"Катрин":{"n":8,"support":4.88,"workload":3.38,"nps":9.12}}},"coordThemes":{"Антония":{"n":10,"top":[["Групова работа",5],["Управление на класната стая",5],["Ясни инструкции",4]]},"Даниела":{"n":9,"top":[["Управление на класната стая",4],["Диференциране",4],["Ангажиране",3]]},"Елена":{"n":11,"top":[["Ангажиране",6],["Ясни инструкции",3],["Организация",3]]},"Йоанна":{"n":8,"top":[["Предметно знание",6],["Планиране",2],["Ясни цели",2]]},"Катрин":{"n":9,"top":[["Управление на класната стая",4],["Управление на времето",4],["Ангажиране",3]]}}};
+
+const DEM_LAB={D1:"Ясна цел / критерии за успех",D2:"Връзка с предишно знание / контекст",D3:"Ясно въвеждане на съдържание",D4:"Проверка на разбирането + адаптация",D5:"Конкретна обратна връзка",D6:"Моделира мислене на глас",D7:"Ученици формулират разбиране",D8:"Структурирано взаимодействие"};
+const SUP_LAB={S1:"Достъп до участие / диференциация",S2:"Организация и учебно време",S3:"Психологическа безопасност",S4:"Ученическа отговорност за ученето"};
+const ICAP_C={P:'var(--icap-p)',A:'var(--icap-a)',C:'var(--icap-c)',I:'var(--icap-i)',M:'var(--icap-m)'};
+const COG_C={"Ниво 1: Запомняне":"#C8CFDA","Ниво 2: Разбиране":"#7FA0AB","Ниво 3: Прилагане":"#E4A93A","Ниво 4: Анализиране":"#2E9E8E","Ниво 5: Оценяване":"#0E7C6E","Ниво 6: Създаване":"#0A5B52"};
+const YN_C={"Да":"#0E8C7F","Частично":"#E4A93A","Не":"#E06A3A"};
+const pct=x=>Math.round(x*100), fmt=x=>x==null?'–':x.toFixed(2), pct1=x=>Math.round(x*1000)/10;
+
+function ladder(el,d){el.innerHTML='';[['M',d.icap_M],['P',d.icap_P],['A',d.icap_A],['C',d.icap_C],['I',d.icap_I]].forEach(([k,v])=>{if(v<=0)return;const s=document.createElement('div');s.className='seg';s.style.width=(v*100)+'%';s.style.background=ICAP_C[k];if(k==='M')s.style.marginRight='3px';el.appendChild(s);});}
+function icapLegend(el,d){el.innerHTML='';[['P','Възприемащ'],['A','Активен'],['C','Конструктивен'],['I','Интерактивен'],['M','Смесен']].forEach(([k,lab])=>{const v=d['icap_'+k];if(v==null)return;const s=document.createElement('span');s.className='il'+(k==='M'?' m':'');s.innerHTML=`<i style="background:${ICAP_C[k]}"></i>${lab} <b>${pct(v)}%</b>`;el.appendChild(s);});}
+function bars(el,obj,labels){el.innerHTML='';const vals=Object.values(obj).filter(v=>v!=null);const min=Math.min(...vals);Object.entries(obj).forEach(([k,v])=>{const flag=(v===min);const row=document.createElement('div');row.className='bar-row'+(flag?' flag':'');row.innerHTML=`<div class="rl">${labels[k]}</div><div class="bar-track"><div class="mid"></div><div class="bar-fill${flag?' low':''}" style="width:0"></div></div><div class="bar-val">${fmt(v)}</div>`;el.appendChild(row);const fill=row.querySelector('.bar-fill');requestAnimationFrame(()=>setTimeout(()=>fill.style.width=Math.min(100,v/2*100)+'%',60));});}
+function donut(el,obj,colors,size){size=size||84;const r=size/2-9,cx=size/2,cy=size/2,C=2*Math.PI*r,ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('width',size);svg.setAttribute('height',size);svg.setAttribute('viewBox',`0 0 ${size} ${size}`);const bg=document.createElementNS(ns,'circle');[['cx',cx],['cy',cy],['r',r]].forEach(([a,b])=>bg.setAttribute(a,b));bg.setAttribute('fill','none');bg.setAttribute('stroke','#EEF1F5');bg.setAttribute('stroke-width','13');svg.appendChild(bg);const total=Object.values(obj).reduce((a,b)=>a+b,0);let off=0;Object.entries(obj).forEach(([k,v])=>{const len=v/total*C,a=document.createElementNS(ns,'circle');[['cx',cx],['cy',cy],['r',r]].forEach(([x,y])=>a.setAttribute(x,y));a.setAttribute('fill','none');a.setAttribute('stroke',colors[k]||'#ccc');a.setAttribute('stroke-width','13');a.setAttribute('stroke-dasharray',`${len} ${C-len}`);a.setAttribute('stroke-dashoffset',`${-off}`);a.setAttribute('transform',`rotate(-90 ${cx} ${cy})`);svg.appendChild(a);off+=len;});el.innerHTML='';el.appendChild(svg);}
+function legend(el,obj,colors){el.innerHTML='';Object.entries(obj).forEach(([k,v])=>{const lab=k.replace(/^Ниво \d: /,'');const d=document.createElement('div');d.className='pl';d.innerHTML=`<i style="background:${colors[k]||'#ccc'}"></i>${lab}<b>${v}</b>`;el.appendChild(d);});}
+function engBars(el,b){el.innerHTML='';const items=[['&lt;50%',b.lt50,'var(--flag-soft)'],['50–69',b.b5069,'var(--gen-soft)'],['70–84',b.b7084,'#9FD8CF'],['85%+',b.ge85,'var(--gen)']];const max=Math.max(...items.map(i=>i[1]));items.forEach(([lab,n,c])=>{const mb=document.createElement('div');mb.className='mb';mb.style.height=(max?n/max*100:0)+'%';mb.style.background=c;mb.innerHTML=`<span>${lab}<br>${n}</span>`;el.appendChild(mb);});}
+function reflBars(el,dist){el.innerHTML='';const items=[['0',dist.r0,'var(--flag-soft)'],['1',dist.r1,'#9FD8CF'],['2',dist.r2,'var(--gen)']];const max=Math.max(1,...items.map(i=>i[1]));items.forEach(([lab,n,c])=>{const mb=document.createElement('div');mb.className='mb';mb.style.height=(n/max*100)+'%';mb.style.background=c;mb.innerHTML=`<span>${lab}<br>${n}</span>`;el.appendChild(mb);});}
+function lowest(obj,labels){let mk=null,mv=Infinity;for(const[k,v]of Object.entries(obj)){if(v!=null&&v<mv){mv=v;mk=k}}return{key:mk,val:mv,label:labels[mk]};}
+
+function renderProgram(){
+  const B=DATA.baseline, L=DATA.latest;
+  ladder(document.getElementById('prog-ladder'),L);
+  icapLegend(document.getElementById('icap-legend'),L);
+  const paB=pct(B.icap_P+B.icap_A), paL=pct(L.icap_P+L.icap_A);
+  const ciB=pct1(B.icap_C+B.icap_I), ciL=pct1(L.icap_C+L.icap_I);
+  document.getElementById('pa-val').innerHTML=`${paB}%<span class="ar">→</span>${paL}%`;
+  document.getElementById('ci-val').innerHTML=`${ciB}%<span class="ar">→</span>${ciL}%`;
+  document.getElementById('eng-mean').innerHTML=pct(L.eng)+'<span class="u">%</span>';
+  document.getElementById('eng-cap').textContent=`старт ${pct(B.eng)}% → сега ${pct(L.eng)}%`;
+  engBars(document.getElementById('eng-bars'),L.eng_bands);
+  bars(document.getElementById('prog-dem'),L.dem_ind,DEM_LAB);
+  bars(document.getElementById('prog-sup'),L.sup_ind,SUP_LAB);
+  const ld=lowest(L.dem_ind,DEM_LAB),ls=lowest(L.sup_ind,SUP_LAB);
+  document.getElementById('prog-dem-lever').innerHTML=`<b>Лост:</b> „${ld.label}“ (${fmt(ld.val)}) — най-ниският на последно наблюдение.`;
+  document.getElementById('prog-sup-lever').innerHTML=`<b>Лост:</b> „${ls.label}“ (${fmt(ls.val)}) изостава.`;
+  donut(document.getElementById('pd-goal'),L.plan_goal,YN_C);legend(document.getElementById('lg-goal'),L.plan_goal,YN_C);
+  donut(document.getElementById('pd-cog'),L.plan_cog,COG_C);legend(document.getElementById('lg-cog'),L.plan_cog,COG_C);
+  donut(document.getElementById('pd-seq'),L.plan_seq,YN_C);legend(document.getElementById('lg-seq'),L.plan_seq,YN_C);
+  document.getElementById('refl-mean').textContent=fmt(L.refl);
+  document.getElementById('refl-cap').textContent=`старт ${fmt(B.refl)} → сега ${fmt(L.refl)} · n=${L.refl_n}`;
+  reflBars(document.getElementById('refl-bars'),L.refl_dist);
+}
+function renderCoord(){
+  const wrap=document.getElementById('coord-cards');wrap.innerHTML='';
+  const cohL=DATA.cohort.latest, cohB=DATA.cohort.baseline;
+  const mets=[['eng','Участие',v=>pct(v)+'%'],['dem','Взискателно',v=>fmt(v)],['sup','Подкрепящо',v=>fmt(v)],['refl','Рефлективност',v=>fmt(v)]];
+  const scale={};
+  mets.forEach(([k])=>{let mx=0.02;for(const co in DATA.coord){const dv=DATA.coord[co][k].last-cohL[k];if(dv!=null)mx=Math.max(mx,Math.abs(dv));}scale[k]=mx;});
+  Object.keys(DATA.coord).sort().forEach(co=>{
+    const c=DATA.coord[co];let rows='';
+    mets.forEach(([k,lab,f])=>{
+      const devL=c[k].last-cohL[k], devB=c[k].base-cohB[k];
+      const posL=50+devL/scale[k]*46, posB=Math.max(2,Math.min(98,50+devB/scale[k]*46));
+      const above=devL>=0;
+      const barL=above?50:posL, barW=Math.abs(posL-50);
+      rows+=`<div class="dev-row"><div class="dr-lab">${lab}</div>`+
+        `<div class="dr-track"><div class="dr-center"></div>`+
+        `<div class="dr-tick" style="left:${posB}%" title="старт"></div>`+
+        `<div class="dr-bar ${above?'above':'below'}" style="left:${barL}%;width:${barW}%"></div>`+
+        `<div class="dr-dot ${above?'above':'below'}" style="left:${posL}%"></div></div>`+
+        `<div class="dr-val">${f(c[k].last)}</div></div>`;
+    });
+    const card=document.createElement('div');card.className='cc';
+    card.innerHTML=`<div class="cc-head"><div class="cc-name">${co}</div><div class="cc-meta">n=${c.n} · последно</div></div>`+
+      `<div class="cc-axis"><span>под средното</span><span>кохортно средно</span><span>над</span></div>`+
+      `<div class="dev-rows">${rows}</div>`;
+    // pulse experience section (anonymous, separate data type)
+    const pulseMets=[['support','Коорд. подкрепа',v=>v.toFixed(2)],['workload','Натоварване',v=>v.toFixed(2)],['nps','NPS',v=>v.toFixed(1)]];
+    const P=DATA.pulse, pc=P&&P.coord[co];
+    let pulseHTML='';
+    if(pc){
+      const pscale={};
+      pulseMets.forEach(([k])=>{let mx=0.02;for(const c2 in P.coord){const dv=P.coord[c2][k]-P.cohort[k];mx=Math.max(mx,Math.abs(dv));}pscale[k]=mx;});
+      let prows='';
+      pulseMets.forEach(([k,lab,f])=>{
+        const dev=pc[k]-P.cohort[k];
+        const pos=50+dev/pscale[k]*46; const above=dev>=0;
+        const barL=above?50:pos, barW=Math.abs(pos-50);
+        prows+=`<div class="dev-row"><div class="dr-lab">${lab}</div>`+
+          `<div class="dr-track pulse"><div class="dr-center"></div>`+
+          `<div class="dr-bar ${above?'above':'below'}" style="left:${barL}%;width:${barW}%"></div>`+
+          `<div class="dr-dot ${above?'above':'below'}" style="left:${pos}%"></div></div>`+
+          `<div class="dr-val">${f(pc[k])}</div></div>`;
+      });
+      pulseHTML=`<div class="cc-pulse"><div class="cc-pulse-head">Усещане · пулс · анонимно · n=${pc.n}</div><div class="dev-rows">${prows}</div></div>`;
+    }
+    card.innerHTML+=pulseHTML;
+    const cth=DATA.coordThemes&&DATA.coordThemes[co];
+    if(cth){
+      const chips=cth.top.map(([t,n])=>`<span class="chip">${t} <b>${n}</b></span>`).join('');
+      card.innerHTML+=`<div class="cc-themes"><span class="th-lab">Коучинг фокус · последно посещение</span>${chips}</div>`;
+    }
+    wrap.appendChild(card);
+  });
+}
+
+const PROD={
+ outcomes:[
+  {k:'Визия',dist:{2:15,3:24,4:12},mean:2.94,n:51},
+  {k:'Оценяване СО1',dist:{2:12,3:21,4:13,5:1},mean:3.06,n:47},
+  {k:'Оценяване ДО',dist:{1:2,2:12,3:19,4:17},mean:3.02,n:50},
+ ],
+ lessons:[
+  {k:'Урок 1',dist:{1:4,2:9,3:24,4:14},mean:2.94,n:51},
+  {k:'Урок 2',dist:{1:6,2:7,3:23,4:15},mean:2.92,n:51},
+  {k:'Урок 3',dist:{1:1,2:9,3:23,4:14},mean:3.06,n:47},
+  {k:'Урок 6',dist:{1:1,3:19,4:16},mean:3.39,n:36},
+ ]
+};
+const GRADE_C={1:'#E06A3A',2:'#E4A93A',3:'#7FA0AB',4:'#0E8C7F',5:'#0A5B52'};
+function renderPlan(){
+  ['outcomes','lessons'].forEach(grp=>{
+    const el=document.getElementById('gd-'+grp);el.innerHTML='';
+    PROD[grp].forEach(item=>{
+      const total=Object.values(item.dist).reduce((a,b)=>a+b,0);
+      const row=document.createElement('div');row.className='gd-row';
+      let bar='<div class="gd-bar">';
+      [1,2,3,4,5].forEach(g=>{const c=item.dist[g]||0;if(c>0)bar+=`<div class="seg" style="width:${c/total*100}%;background:${GRADE_C[g]}"></div>`;});
+      bar+='</div>';
+      row.innerHTML=`<div class="gl">${item.k}</div>${bar}<div class="gd-meta">ср. <b>${item.mean.toFixed(2)}</b> · n=${item.n}</div>`;
+      el.appendChild(row);
+    });
+  });
+}
+function show(v){
+  ['prog','coord','plan','devel','ns'].forEach(k=>{
+    const view=document.getElementById('view-'+k);
+    const button=document.getElementById('btn-'+k);
+    if(view) view.classList.toggle('hidden',k!==v);
+    if(button){
+      button.classList.toggle('on',k===v);
+      button.setAttribute('aria-selected',k===v?'true':'false');
+    }
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  renderProgram();
+  renderCoord();
+    renderPlan();
+  show('prog');
+});
+</script>
+</body>
+</html>
